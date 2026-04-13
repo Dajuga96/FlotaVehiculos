@@ -7,6 +7,16 @@
 </head>
 <body>
 <div class="container">
+    <div class="pull-right" style="margin-top:15px">
+        <?php if (isset($_SESSION['usuario_email'])): ?>
+            <span class="label label-info"><?= $_SESSION['usuario_email'] ?></span>
+            <a href="index.php?accion=logout" class="btn btn-sm btn-danger">Cerrar Sesión</a>
+        <?php else: ?>
+            <a href="index.php?accion=login" class="btn btn-sm btn-primary">Iniciar Sesión</a>
+            <a href="index.php?accion=registro" class="btn btn-sm btn-success">Registrarse</a>
+        <?php endif; ?>
+    </div>
+
     <h1 class="text-center">Gestión de Flota</h1>
 
     <nav class="btn-group" style="margin-bottom:15px">

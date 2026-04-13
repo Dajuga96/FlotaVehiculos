@@ -119,6 +119,37 @@ class GestorPDO extends Connection {
         return $stmt->execute();
     }
 
+    // ---- Métodos de Usuarios ----
+
+    public function registrarUsuario($usuario) {
+        $consulta = "INSERT INTO Usuario (email, password) VALUES (:email, :password)";
+        $stmt = $this->getConn()->prepare($consulta);
+        $stmt->bindValue(':email', $usuario->getEmail());
+        $stmt->bindValue(':password', password_hash($usuario->getPassword(), PASSWORD_DEFAULT));
+        return $stmt->execute();
+    }
+
+    public function buscarUsuarioPorEmail($email) {
+        $consulta = "SELECT * FROM Usuario WHERE email = :email";
+        $stmt = $this->getConn()->prepare($consulta);
+        $stmt->bindValue(':email', $email);
+        $stmt->execute();
+        $value = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($value) {
+            return new Usuario($value['id'], $value['email'], $value['password']);
+        }
+
+        return null;
+    }
+
+    public function loginUsuario($email, $password) {
+        $usuario = $this->buscarUsuarioPorEmail($email);
+        if ($usuario && password_verify($password, $usuario->getPassword())) {
+            return $usuario;
+        }
+        return null;
+    }
 
 }
 
