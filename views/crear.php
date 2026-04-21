@@ -26,13 +26,13 @@
         <input type="text" name="modelo" class="form-control" placeholder="Modelo" required>
         <input type="text" name="matricula" class="form-control" placeholder="Matrícula" required>
         <input type="number" name="precioDia" class="form-control" placeholder="Precio por día" required>
-        <select name="tipoVehiculo" class="form-control" onchange="mostrarFormulario(this.value)">
+        <select name="tipoVehiculo" class="form-control" onchange="mostrarCampos(this.value)">
             <option value="">Selecciona tipo</option>
             <option value="Coche">Coche</option>
             <option value="Motocicleta">Motocicleta</option>
         </select>
 
-        <div id="Coche" style="display:none">
+        <div id="campos-coche" style="display:none">
             <input type="number" name="numPuertas" class="form-control" placeholder="Nº Puertas">
             <select name="tipoCombustible" class="form-control">
                 <option value="gasolina">Gasolina</option>
@@ -42,7 +42,7 @@
             </select>
         </div>
 
-        <div id="Motocicleta" style="display:none">
+        <div id="campos-moto" style="display:none">
             <select name="cilindrada" class="form-control">
                 <option value="125">125cc</option>
                 <option value="250">250cc</option>
@@ -61,10 +61,11 @@
 </div>
 
 <script>
-    function mostrarFormulario(tipo) {
-        document.getElementById('Coche').style.display = 'none';
-        document.getElementById('Motocicleta').style.display = 'none';
-        if (tipo) document.getElementById(tipo).style.display = 'block';
+    function mostrarCampos(tipo) {
+        document.getElementById('campos-coche').style.display = 'none';
+        document.getElementById('campos-moto').style.display = 'none';
+        if (tipo === 'Coche') document.getElementById('campos-coche').style.display = 'block';
+        if (tipo === 'Motocicleta') document.getElementById('campos-moto').style.display = 'block';
     }
 </script>
 </body>

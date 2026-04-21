@@ -25,12 +25,12 @@
                     <input type="email" name="email" id="email" class="form-control" placeholder="tu@email.com" required>
                 </div>
                 <div class="form-group">
-                    <label for="password">Contraseña</label>
-                    <input type="password" name="password" id="password" class="form-control" placeholder="Contraseña" required>
+                    <label for="pass">Contraseña</label>
+                    <input type="password" name="pass" id="pass" class="form-control" placeholder="Contraseña" required>
                 </div>
                 <div class="form-group">
-                    <label for="confirmar_password">Confirmar Contraseña</label>
-                    <input type="password" name="confirmar_password" id="confirmar_password" class="form-control" placeholder="Repite la contraseña" required>
+                    <label for="pass2">Confirmar Contraseña</label>
+                    <input type="password" name="pass2" id="pass2" class="form-control" placeholder="Repite la contraseña" required>
                 </div>
                 <button type="submit" class="btn btn-success btn-block">Registrarse</button>
             </form>

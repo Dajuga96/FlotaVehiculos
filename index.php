@@ -8,6 +8,8 @@ $gestorVehiculo = new GestorPDO();
 $vehiculoController = new VehiculoController($gestorVehiculo);
 $authController = new AuthController($gestorVehiculo);
 
+$authController->verificarCookie();
+
 $accion = $_GET['accion'] ?? 'listar';
 
 switch ($accion) {

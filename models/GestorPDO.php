@@ -119,7 +119,6 @@ class GestorPDO extends Connection {
         return $stmt->execute();
     }
 
-    // ---- Métodos de Usuarios ----
 
     public function registrarUsuario($usuario) {
         $consulta = "INSERT INTO Usuario (email, password) VALUES (:email, :password)";
@@ -151,6 +150,34 @@ class GestorPDO extends Connection {
         return null;
     }
 
+
+    public function guardarToken($userId, $token) {
+        $consulta = "UPDATE Usuario SET remember_token = :token WHERE id = :id";
+        $stmt = $this->getConn()->prepare($consulta);
+        $stmt->bindValue(':token', $token);
+        $stmt->bindValue(':id', $userId, PDO::PARAM_INT);
+        return $stmt->execute();
+    }
+
+    public function buscarUsuarioPorToken($token) {
+        $consulta = "SELECT * FROM Usuario WHERE remember_token = :token";
+        $stmt = $this->getConn()->prepare($consulta);
+        $stmt->bindValue(':token', $token);
+        $stmt->execute();
+        $value = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($value) {
+            return new Usuario($value['id'], $value['email'], $value['password']);
+        }
+
+        return null;
+    }
+
+    public function borrarToken($userId) {
+        $consulta = "UPDATE Usuario SET remember_token = NULL WHERE id = :id";
+        $stmt = $this->getConn()->prepare($consulta);
+        $stmt->bindValue(':id', $userId, PDO::PARAM_INT);
+        return $stmt->execute();
+    }
+
 }
-
-

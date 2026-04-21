@@ -21,8 +21,13 @@
                     <input type="email" name="email" id="email" class="form-control" placeholder="tu@email.com" required>
                 </div>
                 <div class="form-group">
-                    <label for="password">Contraseña</label>
-                    <input type="password" name="password" id="password" class="form-control" placeholder="Contraseña" required>
+                    <label for="pass">Contraseña</label>
+                    <input type="password" name="pass" id="pass" class="form-control" placeholder="Contraseña" required>
+                </div>
+                <div class="checkbox">
+                    <label>
+                        <input type="checkbox" name="recordar"> Recordarme
+                    </label>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Entrar</button>
             </form>
